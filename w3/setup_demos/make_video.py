@@ -100,6 +100,22 @@ def secs(*texts):
     words = sum(len(t.split()) for t in texts)
     return max(5.0, round(words / 2.6 + 2, 1))   # reading time plus a look at the picture
 
+def narration_durations(audio, cards):
+    """One card per spoken paragraph: cut at the middle of each pause of 1.2 s or more."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(audio), "-af", "silencedetect=noise=-35dB:d=1.2",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    import re
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    total = float(re.search(r"Duration: (\d+):(\d+):([\d.]+)", r).group(3)) + \
+        60 * int(re.search(r"Duration: (\d+):(\d+)", r).group(2))
+    nxt = starts[1:] + [total]                    # a "part" shorter than 1.5 s is a breath or a click
+    cuts = [(s + e) / 2 for s, e, n in zip(starts, ends, nxt) if n - e >= 1.5]
+    if len(cuts) != cards - 1:
+        sys.exit(f"narration has {len(cuts)+1} spoken parts, the video has {cards} cards: re-record or adjust")
+    marks = [0.0] + cuts + [total]
+    return [round(b - a, 3) for a, b in zip(marks, marks[1:])]
+
 def main(name):
     root = Path(__file__).parent / name; spec = STEPS[name]
     shots = root / "screenshots"; n = len(spec["steps"])
@@ -110,11 +126,22 @@ def main(name):
             frame(shots / f, i, n, mac, win).save(tmp / f"{i:02}.png")
             items.append((f"{i:02}.png", secs(mac, win)))
         card(["Done."], spec["end"].replace("Done. ", "")).save(tmp / "99.png"); items.append(("99.png", 4))
+        audio = shots / "narration.m4a"          # raw recording stays in the ignored screenshots folder
+        if audio.exists():
+            items = [(f, d) for f, d in zip([f for f, _ in items], narration_durations(audio, len(items)))]
         lst = "".join(f"file '{tmp/f}'\nduration {s}\n" for f, s in items) + f"file '{tmp/items[-1][0]}'\n"
         (tmp / "list.txt").write_text(lst)
         out = root / f"{name}.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
-                        "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-movflags", "+faststart", str(out)], check=True)
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt")]
+        maps = ["-map", "0:v"]
+        if audio.exists():
+            cmd += ["-i", str(audio)]; maps += ["-map", "1:a", "-c:a", "aac", "-b:a", "128k"]
+        vtt = root / "captions.vtt"
+        if vtt.exists():                          # soft captions inside the mp4; the .vtt also goes to Canvas
+            cmd += ["-i", str(vtt)]; maps += ["-map", f"{2 if audio.exists() else 1}:s", "-c:s", "mov_text",
+                                              "-metadata:s:s:0", "language=eng"]
+        subprocess.run(cmd + maps + ["-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-t", str(round(sum(s for _, s in items), 3)),
+                                     "-movflags", "+faststart", str(out)], check=True)
         if "--frames" in sys.argv:
             import shutil; shutil.copytree(tmp, root / "_frames", dirs_exist_ok=True)
     md = [f"# {spec['title']}", "", spec["intro"], "", "The video's screenshots are from a Mac. Each step also gives the Windows equivalent.", ""]
