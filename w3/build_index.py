@@ -217,8 +217,9 @@ HTML = r'''<!DOCTYPE html>
     knowledge.md    required · standard · ideas · sources · off limits
   assets/           optional · pictures, icons, audio · CREDITS.md · links.md
   docs/             the agent builds the page here</pre>
-<p><strong>Two files are required.</strong> Pictures, icons and links are optional. List each picture in <code>assets/CREDITS.md</code> with its file name, a description, its source and its license. The description becomes the alt text. List each link in <code>assets/links.md</code> with its address and what the learner does there.</p>
+<p><strong>Two files are required before you build.</strong> Pictures, icons and links are optional. List each picture in <code>assets/CREDITS.md</code> with its file name, a description, its source and its license. The description becomes the alt text. List each link in <code>assets/links.md</code> with its address and what the learner does there.</p>
 <p><strong>You can start from my demo.</strong> <a href="my-tool-demo.zip">Download my-tool-demo</a>, a finished folder for an invented tool, with a checklist in its README. Copy the folder, rename it and replace each file with your own.</p>
+<p><strong>When your milestones are done, build your tool.</strong> <a href="build/">The build guide</a> takes you from M1 to M4 to a working tool in Antigravity, ChatGPT, Claude or OpenCode, and then to a zip file for Canvas.</p>
 <div class="gotcha"><p>Use pictures that you created or that have a license for sharing, such as public domain or Creative Commons. Do not use screenshots from a textbook. Do not include a real student's face, name or work. Only <code>docs/</code> goes online, so the agent copies the pictures it uses into <code>docs/assets/</code>.</p></div>
 
 <p>I gave an agent the <strong>same request</strong> with two different folders. Then I gave it a task that it could not complete honestly. My recorded runs of Rounds 1 and 2 are below. Every word on the screen is the agent's real output or my caption.</p>

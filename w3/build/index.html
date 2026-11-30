@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your tool</title>
+<meta name="description" content="EPY 3143 Workshop 3 build guide: from your four milestones to a working tool, in Antigravity, ChatGPT, Claude or OpenCode, then zip it and submit.">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --maroon:#5D1725; --maroon-deep:#40101A; --maroon-soft:#F2E9EB;
+  --ground:#FFFFFF; --surface:#FAF8F8; --ink:#241E20; --muted:#5A5A5A;
+  --rule:#E4DDDE; --rule-strong:#C1C6C8;
+  --gold:#C99700; --gold-text:#8A6600; --gold-bg:#FBF6E9;
+  --teal:#00A3AD; --teal-text:#01717A; --teal-bg:#E8F6F7;
+  --ok:#2F6B4F; --ok-bg:#EDF5F1; --no:#9B2C2C; --no-bg:#FBEDED;
+  --box:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --maroon:#E9A7B2; --maroon-deep:#F3C3CB; --maroon-soft:#2E2126;
+  --ground:#171215; --surface:#1F181B; --ink:#EFE8EA; --muted:#A79DA0;
+  --rule:#382C31; --rule-strong:#4C3C42;
+  --gold:#FFB81C; --gold-text:#FFC94D; --gold-bg:#2A2118;
+  --teal:#5FD3DA; --teal-text:#7FE0E6; --teal-bg:#152628;
+  --ok:#7FCBA4; --ok-bg:#18251F; --no:#F09B9B; --no-bg:#2A1A1A;
+  --box:#1F181B;
+}}
+:root[data-theme="dark"]{
+  --maroon:#E9A7B2; --maroon-deep:#F3C3CB; --maroon-soft:#2E2126;
+  --ground:#171215; --surface:#1F181B; --ink:#EFE8EA; --muted:#A79DA0;
+  --rule:#382C31; --rule-strong:#4C3C42;
+  --gold:#FFB81C; --gold-text:#FFC94D; --gold-bg:#2A2118;
+  --teal:#5FD3DA; --teal-text:#7FE0E6; --teal-bg:#152628;
+  --ok:#7FCBA4; --ok-bg:#18251F; --no:#F09B9B; --no-bg:#2A1A1A;
+  --box:#1F181B;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"Source Sans 3","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:17px;line-height:1.62;margin:0 auto;padding:1.5rem 16px 5rem;max-width:44rem;
+  -webkit-font-smoothing:antialiased}
+h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:2rem;line-height:1.1;color:var(--maroon);margin:0 0 .2em;text-wrap:balance}
+h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:1.45rem;line-height:1.2;color:var(--ink);margin:2.8rem 0 .7rem;padding-bottom:.22em;border-bottom:3px solid var(--maroon);text-wrap:balance}
+h2 .t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.62em;color:var(--muted);font-weight:400;letter-spacing:.05em;margin-left:.6em;white-space:nowrap}
+h3{font-size:1.05rem;margin:1.8rem 0 .5rem;color:var(--maroon)}
+p{margin:0 0 1rem}
+strong{color:var(--maroon-deep)}
+a{color:var(--maroon)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;background:var(--maroon-soft);color:var(--maroon-deep);padding:.06em .3em;border-radius:2px}
+pre{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8em;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92em;margin:0 0 1.2rem}
+th{text-align:left;color:var(--maroon);border-bottom:2px solid var(--maroon);padding:.35em .6em;font-size:.8em;letter-spacing:.05em;text-transform:uppercase}
+td{border-bottom:1px solid var(--rule);padding:.4em .6em;vertical-align:top}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure{margin:1.5rem 0}
+figure svg{max-width:100%;height:auto;display:block}
+figcaption{font-size:.82em;color:var(--muted);margin-top:.5rem}
+.head{border-top:4px solid var(--maroon);padding-top:1rem;margin-bottom:1.5rem}
+.head .moment{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.head .sub{color:var(--muted);font-size:1rem;margin:.3rem 0 0}
+.keyline{border-left:5px solid var(--maroon);background:var(--maroon-soft);padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 3px 3px 0}
+.keyline p{margin:0 0 .5rem}.keyline p:last-child{margin:0}
+.gotcha{border-left:5px solid var(--gold);background:var(--gold-bg);padding:.7rem 1rem;margin:1.2rem 0;font-size:.94em;border-radius:0 3px 3px 0}
+.gotcha p{margin:0 0 .5rem}.gotcha p:last-child{margin:0}
+.do{border-left:5px solid var(--teal);background:var(--teal-bg);padding:.8rem 1rem;margin:1.2rem 0;border-radius:0 3px 3px 0}
+.do p{margin:0 0 .5rem}.do p:last-child{margin:0}
+.do .tag,.keyline .tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text);display:block;margin-bottom:.3rem}
+.keyline .tag{color:var(--maroon)}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem;font-size:.95em}
+label.chk{display:flex;gap:.5em;align-items:flex-start;font-weight:400;margin:.25rem 0}
+label.chk input{margin-top:.35em;flex:none}
+textarea,input[type=text],input[type=number],select{width:100%;font:inherit;font-size:.95em;color:var(--ink);background:var(--box);border:1px solid var(--rule-strong);border-radius:4px;padding:.5em .6em}
+textarea{min-height:5.5em;resize:vertical}
+textarea.short{min-height:3em}
+input[type=number]{width:5.5em;text-align:right}
+button{font:inherit;font-size:.92em;font-weight:700;border-radius:5px;padding:.5em 1em;cursor:pointer;border:2px solid var(--maroon);background:var(--maroon);color:#fff}
+button.ghost{background:transparent;color:var(--maroon)}
+button.copy{font-size:.78em;padding:.25em .7em;margin-top:.4rem}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+@media (pointer:coarse){button{min-height:2.75rem}}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;margin:1rem 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prompt{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.8rem 1rem;margin:.6rem 0;font-family:Georgia,"Times New Roman",serif;font-size:.97em}
+.prompt em{color:var(--maroon-deep)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.9rem 1rem}
+.card h4{margin:0 0 .5rem;color:var(--maroon);font-size:1rem}
+details{border:1px solid var(--rule);border-radius:6px;padding:.5rem .9rem;margin:1rem 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;color:var(--maroon)}
+details[open] summary{margin-bottom:.5rem}
+.rules{margin:.4rem 0 .8rem;padding-left:1.6em}
+.rules li{margin:0}
+.score{border-left:4px solid var(--gold);background:var(--gold-bg);padding:.5rem .8rem;margin:.5rem 0;font-size:.95em;border-radius:0 3px 3px 0}
+.score b{color:var(--maroon-deep)}
+.status{font-size:.85em;color:var(--muted);margin-left:.6em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.uc-axis{stroke:var(--muted)}.uc-ink{fill:var(--ink)}.uc-muted{fill:var(--muted)}
+.uc-you{stroke:var(--maroon)}.uc-you-t{fill:var(--maroon)}
+.uc-model{stroke:var(--muted)}.uc-model-t{fill:var(--muted)}
+.uc-lost{fill:var(--gold);opacity:.22}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.88em;color:var(--muted)}
+.footer ul{padding-left:1.2em}
+.toc{font-size:.9em;columns:2;column-gap:2rem;margin:0 0 1rem;padding-left:1.2em}
+@media (max-width:640px){.toc{columns:1}}
+@media print{button,.video,.no-print{display:none!important}textarea{min-height:3em}}
+ 
+.win{border-left:5px solid #0A5AB8;background:#E6F0FB;padding:.5rem .9rem;margin:.5rem 0 1rem;border-radius:0 3px 3px 0;font-size:.94em}
+.win b{color:#0A5AB8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .win{background:#14202E;border-color:#7FB2F0}:root:not([data-theme="light"]) .win b{color:#9CC4F5}}
+.steps{padding-left:1.4em}
+.steps>li{margin:0 0 1.1rem}
+.shot{margin:.6rem 0 1rem}
+.shot img{max-width:100%;height:auto;display:block;border:1px solid var(--rule-strong);border-radius:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:3px solid var(--maroon);margin:1rem 0 0}
+.tabs [role=tab]{background:var(--surface);color:var(--maroon);border:2px solid var(--rule-strong);border-bottom:0;border-radius:6px 6px 0 0;padding:.5em 1em;font-size:.95em}
+.tabs [role=tab][aria-selected=true]{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.js [role=tabpanel][hidden]{display:none}
+[role=tabpanel]{padding-top:.4rem}
+.no-js-label{display:none}
+html:not(.js) .no-js-label{display:block;font-family:Georgia,serif;font-size:1.3rem;color:var(--maroon);margin-top:2rem}
+html:not(.js) .tabs{display:none}
+.prompt-wrap{position:relative}
+video{width:100%;height:auto;border-radius:8px;background:#000}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <p class="moment">EPY 3143 · Workshop 3 · Build guide</p>
+  <h1>Build your tool</h1>
+  <p class="sub">This page takes you from your four milestones to a working tool in your folder, and then to a zip file in Canvas. Choose one of four AI tools. The steps and the prompts are the same for all of them.</p>
+</header>
+
+<ol class="toc">
+  <li><a href="#setup">Put your folder on the Desktop</a></li>
+  <li><a href="#input">Your milestones are the input</a></li>
+  <li><a href="#tool">Choose your tool</a></li>
+  <li><a href="#prompts">The required prompts</a></li>
+  <li><a href="#extra">Nice-to-have prompts</a></li>
+  <li><a href="#submit">Zip and submit</a></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="setup">1 · Put your folder on the Desktop</h2>
+
+<p>Every tool on this page works from one folder on your Desktop. You also need a Markdown editor, so that you can type your milestones into the <code>.md</code> files. I use Obsidian, which is free. Do both before you choose a tool.</p>
+
+<details><summary>Put the my-tool-demo folder on the Desktop (2 min)</summary>
+<video controls preload="none" playsinline width="1280" height="720"><source src="../setup_demos/00_desktop-folder/00_desktop-folder.mp4" type="video/mp4"><track kind="captions" src="../setup_demos/00_desktop-folder/captions.vtt" srclang="en" label="English" default></video>
+<ol class="steps">
+<li>In Canvas, open the Week 13 module and click <strong>my-tool-demo.zip</strong>. Canvas says the file cannot be displayed. That is normal: click Download.</li>
+<li>Open Finder, go to Downloads, and drag the zip onto the Desktop.</li>
+<li>Right-click the zip and choose Open. A folder called <code>my-tool-demo</code> appears next to it. You can delete the zip.
+<div class="win"><b>Windows:</b> right-click the zip and choose Extract All. Delete <code>\my-tool-demo</code> from the end of the path, so that it ends in <code>\Desktop</code>, and click Extract. Do not double-click the zip and work inside it, because your changes will not save.</div></li>
+<li>Open the folder. You should see <code>assets</code>, <code>docs</code>, <code>README.md</code> and <code>skill</code>.</li>
+</ol>
+</details>
+
+<details><summary>Open the folder in Obsidian (3 min)</summary>
+<video controls preload="none" playsinline width="1280" height="720"><source src="../setup_demos/01_md-editor/01_md-editor.mp4" type="video/mp4"><track kind="captions" src="../setup_demos/01_md-editor/captions.vtt" srclang="en" label="English" default></video>
+<ol class="steps">
+<li>Go to <a href="https://obsidian.md">obsidian.md</a> and click Get Obsidian.</li>
+<li>Open the file you downloaded and drag Obsidian onto Applications. Then open Obsidian.
+<div class="win"><b>Windows:</b> double-click the <code>.exe</code> file in Downloads. If Windows asks to allow changes, click Yes. Obsidian opens by itself.</div></li>
+<li>Next to <strong>Open folder as vault</strong>, click Open. A vault is Obsidian's word for a folder.</li>
+<li>Choose Desktop, then <code>my-tool-demo</code> (the folder, not the zip), and click Open. If Obsidian asks whether you trust the author, click Trust.
+<div class="win"><b>Windows:</b> the button says Select Folder.</div></li>
+<li>Open <code>skill</code> and click SKILL or knowledge. Type over the sample text. Obsidian saves as you type.
+<div class="win"><b>Windows and Mac:</b> never open these files in Word. Word adds formatting that your tool cannot read.</div></li>
+</ol>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="input">2 · Your milestones are the input</h2>
+
+<p>Your four milestones already describe your tool: who it is for (M1), what it teaches (M2), how it talks (M3), and who it might leave out (M4). The AI builds from those words, so it should not invent content. When the tool does something you did not plan, the best fix usually starts in your milestone text, and then you ask the AI to rebuild.</p>
+<p>It is fine to submit the first version the AI builds if it works. You must test it with one person and fix one problem. I also encourage you to keep experimenting, because every request you make in the chat is evidence of how you revised your design.</p>
+
+<div class="keyline">
+<span class="tag">What your folder needs</span>
+<p><strong>Required</strong></p>
+<label class="chk"><input type="checkbox" data-save id="c_skill"> <span><code>skill/SKILL.md</code>: your learner (M1), task (M2), how the tool talks and its guardrails (M3), and access, challenge and ethics rules (M4), with the changes from my feedback.</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_know"> <span><code>skill/knowledge.md</code>: the standard, the ideas in order, sources and off limits (M2).</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_docs"> <span><code>docs/index.html</code>: the tool itself. It opens when you double-click it. If your tool is a chatbot or a Google Form, put its link in <code>docs/link.txt</code> instead.</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_readme"> <span><code>README.md</code>: the name of your tool, who it is for, how to open it, and which AI helped you build it.</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_chat"> <span>Your chat history: every conversation with AI about the project, in order, in one Word, PDF or text file.</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_safe"> <span>No real student's name, no password or key, and no private information anywhere in the folder.</span></label>
+<p style="margin-top:.8rem"><strong>Nice to have</strong></p>
+<label class="chk"><input type="checkbox" data-save id="c_assets"> <span><code>assets/</code>: your own pictures, icons or audio, with one line per file in <code>assets/CREDITS.md</code> and one line per link in <code>assets/links.md</code>.</span></label>
+<label class="chk"><input type="checkbox" data-save id="c_scen"> <span><code>skill/scenarios.md</code>: the fixed questions or scenes your tool uses, each with its answer and a one-line reason.</span></label>
+<p class="status" style="margin:.5rem 0 0">These boxes save only in this browser.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tool">3 · Choose your tool</h2>
+
+<p>All four tools are free to start. Two kinds work differently. <strong>Antigravity and OpenCode</strong> are agents: they open your folder, read your files and write <code>docs/index.html</code> themselves. <strong>ChatGPT and Claude</strong> are chats in your browser: you upload your two files and download the page. If you have never installed an app like this, choose a chat.</p>
+
+<div class="tabs" role="tablist" aria-label="Choose your tool">
+  <button role="tab" id="t-ag" aria-controls="ag" aria-selected="true" type="button">Antigravity</button>
+  <button role="tab" id="t-gpt" aria-controls="gpt" aria-selected="false" tabindex="-1" type="button">ChatGPT</button>
+  <button role="tab" id="t-cl" aria-controls="cl" aria-selected="false" tabindex="-1" type="button">Claude</button>
+  <button role="tab" id="t-oc" aria-controls="oc" aria-selected="false" tabindex="-1" type="button">OpenCode</button>
+</div>
+
+<section role="tabpanel" id="ag" aria-labelledby="t-ag" tabindex="0">
+<h3 class="no-js-label">Antigravity</h3>
+<p>Antigravity is Google's app for building with an agent. I recorded these screenshots on a Mac while I built the demo tool from my demo folder.</p>
+<ol class="steps">
+<li>Download Antigravity from <a href="https://antigravity.google">antigravity.google</a>, install it, and sign in with a Google account.</li>
+<li>Open Antigravity. The chat box is at the bottom.
+<figure class="shot"><img src="img/ag01.webp" width="1200" height="628" loading="lazy" alt="Antigravity&#x27;s start screen, with New Conversation and Projects on the left and a chat box at the bottom."><figcaption>Antigravity's start screen.</figcaption></figure></li>
+<li>Next to <strong>Projects</strong>, click the folder icon with a plus sign: Create New Project.
+<figure class="shot"><img src="img/ag02.webp" width="990" height="600" loading="lazy" alt="The left panel, with the pointer on the folder-and-plus icon next to Projects. A label reads Create New Project."><figcaption>Create New Project is the small folder icon next to Projects.</figcaption></figure></li>
+<li>Keep <strong>This Computer</strong> selected and click <strong>Add Folder</strong>.
+<figure class="shot"><img src="img/ag03.webp" width="1200" height="553" loading="lazy" alt="A Create Project window with This Computer selected and an Add Folder button."><figcaption>Add Folder.</figcaption></figure></li>
+<li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
+<div class="win"><b>Windows:</b> the button says Select Folder.</div>
+<figure class="shot"><img src="img/ag04.webp" width="1200" height="331" loading="lazy" alt="A Mac file window open to the Desktop, with the my-tool-demo folder selected."><figcaption>Choose the folder, not the zip.</figcaption></figure></li>
+<li>Check that your folder is listed, and click <strong>Next</strong>.
+<figure class="shot"><img src="img/ag05.webp" width="1200" height="622" loading="lazy" alt="The Create Project window now lists my-tool-demo and shows a Next button."><figcaption>Your folder is listed.</figcaption></figure></li>
+<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> into the chat box and click the arrow. You do not upload anything, because the agent can read your folder.
+<figure class="shot"><img src="img/ag06.webp" width="1200" height="631" loading="lazy" alt="The chat box with a planning prompt pasted in, above the project name my-tool-demo."><figcaption>My planning prompt was an earlier version of Prompt 2. It works the same way.</figcaption></figure></li>
+<li>The agent reads your files. Each line, such as "Analyzed skill/SKILL.md", names a file it opened.
+<figure class="shot"><img src="img/ag07.webp" width="1200" height="666" loading="lazy" alt="The agent&#x27;s activity list: Analyzed skill/SKILL.md, knowledge.md, scenarios.md, CREDITS.md, links.md and compass.svg."><figcaption>The agent names each file it opens.</figcaption></figure></li>
+<li>Read the plan, then the questions at the end.
+<figure class="shot"><img src="img/ag08.webp" width="1200" height="1045" loading="lazy" alt="The agent&#x27;s plan outline for docs/index.html: files and constraints, what the learner sees first, and four answer buttons in order."><figcaption>The plan comes first. Nothing is built yet.</figcaption></figure>
+<figure class="shot"><img src="img/ag09.webp" width="1200" height="841" loading="lazy" alt="Five numbered questions the agent asks about the plan, such as whether a second-try answer counts toward the score."><figcaption>The agent's questions. Each one is a design decision for you.</figcaption></figure></li>
+<li>Answer every question, and say why. A reason shows that you made the decision.
+<figure class="shot"><img src="img/ag10.webp" width="1200" height="1050" loading="lazy" alt="My typed answers to the agent&#x27;s questions, each with a decision and a reason."><figcaption>My answers. Each one gives a decision and a reason.</figcaption></figure></li>
+<li>Paste <a href="#r3">Prompt 3</a>. The agent writes <code>docs/index.html</code> in your folder and lists what it built. If it asks to run a command, read what it says it will do, and approve only what you understand.
+<figure class="shot"><img src="img/ag12.webp" width="1200" height="1071" loading="lazy" alt="The agent&#x27;s summary of what it built: a welcome screen, eight scenes, feedback and retry rules, and a score screen."><figcaption>The agent wrote docs/index.html and copied the icon.</figcaption></figure></li>
+<li>Open the <code>docs</code> folder in Finder and double-click <code>index.html</code>. Your tool opens in the browser.
+<div class="win"><b>Windows:</b> open the folder in File Explorer. Windows may show the file as <code>index</code> with a browser icon.</div>
+<figure class="shot"><img src="img/ag13.webp" width="904" height="658" loading="lazy" alt="The docs folder in Finder, with an assets folder, index.html and README.md."><figcaption>index.html is now in docs.</figcaption></figure>
+<figure class="shot"><img src="img/ag14.webp" width="1200" height="485" loading="lazy" alt="The finished tool in a browser: the title Where Does Confidence Come From?, one sentence, and a Start button."><figcaption>Double-click index.html, and the tool opens in your browser.</figcaption></figure>
+<figure class="shot"><img src="img/ag15.webp" width="1200" height="1377" loading="lazy" alt="Scene 1 of 8 in the tool: a drawing of a girl shooting a basketball, a short scene about Rosa, and four answer buttons."><figcaption>The first scene of the demo tool.</figcaption></figure></li>
+</ol>
+<div class="gotcha"><p><strong>A link that starts with <code>localhost</code> or <code>127.0.0.1</code> works only on your computer.</strong> The agent may give you one to preview the page. Nobody else can open it, so submit the file, not that link.</p></div>
+<p><strong>Save the chat.</strong> Your conversation stays under Conversations on the left. Copy each of your prompts and each reply into your chat history file, in order. The copy icon under a reply copies all of it.</p>
+</section>
+
+<section role="tabpanel" id="gpt" aria-labelledby="t-gpt" tabindex="0" hidden>
+<h3 class="no-js-label">ChatGPT</h3>
+<p>ChatGPT works in your browser. You upload your files and download the page it builds. A free account is enough, but it limits how many files and messages you can send each day. If you reach the limit, continue the next day.</p>
+<ol class="steps">
+<li>Go to <a href="https://chatgpt.com">chatgpt.com</a> and sign in.</li>
+<li>Open a new chat and do <a href="#r1">Prompt 1</a>. Save your two files in Obsidian.</li>
+<li>Open a new chat. Click <strong>+</strong> next to the chat box and add files. In your folder, open <code>skill</code> and choose <code>SKILL.md</code> and <code>knowledge.md</code>, and <code>scenarios.md</code> and your pictures if you have them.</li>
+<li>Paste <a href="#r2">Prompt 2</a> and send it. Answer every question, and say why.</li>
+<li>Paste <a href="#r3">Prompt 3</a>. ChatGPT gives you <code>index.html</code> as a file. Click it to download.</li>
+<li>Move <code>index.html</code> from Downloads into your <code>docs</code> folder. If an old one is there, replace it. Double-click it to check that your tool opens.</li>
+</ol>
+<details><summary>If the chat gives you only code and no file</summary>
+<p>Ask once: "Give me index.html as a file to download." If you still see only code, save it yourself:</p>
+<ol>
+<li>Click <strong>Copy</strong> at the top of the code.</li>
+<li><strong>Mac:</strong> open TextEdit, choose Format, then Make Plain Text, and paste. Choose File, then Save. Name it <code>index.html</code>, choose your <code>docs</code> folder, and click Save. If TextEdit asks, choose Use .html.</li>
+</ol>
+<div class="win"><b>Windows:</b> open Notepad and paste. Choose File, then Save As. Open your <code>docs</code> folder, set Save as type to <strong>All files</strong>, name it <code>index.html</code>, and click Save.</div>
+</details>
+<p><strong>Save the chat.</strong> Copy the conversation into your chat history file. You can also click <strong>Share</strong> and paste the link into the same file.</p>
+</section>
+
+<section role="tabpanel" id="cl" aria-labelledby="t-cl" tabindex="0" hidden>
+<h3 class="no-js-label">Claude</h3>
+<p>Claude works in your browser. It shows the page it builds beside the chat, so you can try the tool before you download it. A free account is enough, but it limits how many messages you can send in a few hours. If you reach the limit, wait and continue.</p>
+<ol class="steps">
+<li>Go to <a href="https://claude.ai">claude.ai</a> and sign in.</li>
+<li>Open a new chat and do <a href="#r1">Prompt 1</a>. Save your two files in Obsidian.</li>
+<li>Open a new chat. Click <strong>+</strong> next to the chat box to add files, or drag them into the box. In your folder, open <code>skill</code> and choose <code>SKILL.md</code> and <code>knowledge.md</code>, and <code>scenarios.md</code> and your pictures if you have them.</li>
+<li>Paste <a href="#r2">Prompt 2</a> and send it. Answer every question, and say why.</li>
+<li>Paste <a href="#r3">Prompt 3</a>. Claude opens the page in a panel beside the chat. Try it there.</li>
+<li>Download the file from that panel. Move it into your <code>docs</code> folder and make sure it is named <code>index.html</code>. Double-click it to check that your tool opens.</li>
+</ol>
+<details><summary>If the chat gives you only code and no file</summary>
+<p>Ask once: "Give me index.html as a file to download." If you still see only code, save it yourself:</p>
+<ol>
+<li>Click <strong>Copy</strong> at the top of the code.</li>
+<li><strong>Mac:</strong> open TextEdit, choose Format, then Make Plain Text, and paste. Choose File, then Save. Name it <code>index.html</code>, choose your <code>docs</code> folder, and click Save. If TextEdit asks, choose Use .html.</li>
+</ol>
+<div class="win"><b>Windows:</b> open Notepad and paste. Choose File, then Save As. Open your <code>docs</code> folder, set Save as type to <strong>All files</strong>, name it <code>index.html</code>, and click Save.</div>
+</details>
+<p><strong>Save the chat.</strong> Copy the conversation into your chat history file. You can also click <strong>Share</strong> and paste the link into the same file.</p>
+</section>
+
+<section role="tabpanel" id="oc" aria-labelledby="t-oc" tabindex="0" hidden>
+<h3 class="no-js-label">OpenCode</h3>
+<p>OpenCode is a free app with an agent, like Antigravity. It opens your folder, reads your files and writes <code>docs/index.html</code> itself.</p>
+<ol class="steps">
+<li>Download the OpenCode desktop app from <a href="https://opencode.ai">opencode.ai</a> and install it.</li>
+<li>Open a project and choose the <code>my-tool-demo</code> folder on your Desktop.</li>
+<li>Choose one of the free models in the model list. Never paste a key or a password into the chat.</li>
+<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a>. Answer every question, and say why.</li>
+<li>Paste <a href="#r3">Prompt 3</a>. If the agent asks to run a command, read what it says it will do, and approve only what you understand.</li>
+<li>Open the <code>docs</code> folder and double-click <code>index.html</code> to check that your tool opens.</li>
+</ol>
+<div class="gotcha"><p><strong>A link that starts with <code>localhost</code> or <code>127.0.0.1</code> works only on your computer.</strong> The agent may give you one to preview the page. Nobody else can open it, so submit the file, not that link.</p></div>
+<p><strong>Save the chat.</strong> Copy each of your prompts and each reply into your chat history file, in order.</p>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="prompts">4 · The required prompts</h2>
+
+<p>Do them in order. Paste one prompt, read what comes back, decide, and then move on. Save every chat as you go.</p>
+
+<h3 id="r1">Prompt 1 · Turn your milestones into the two files</h3>
+<p>Use any chat. Paste the prompt, then paste your M1, M2, M3 and M4 below it, and then the feedback you received.</p>
+<div class="prompt-wrap"><pre id="p1">Below are my four milestones for a teaching tool, followed by the
+feedback I received. Sort my own words into two files. Do not invent
+anything.
+
+SKILL.md
+1 LEARNER (M1): who · what they can do and cannot do yet · the
+  belief they arrive with · what I will see when they hold it
+2 TASK (M2): one turn, in order · word limit · when it is done
+3 HOW YOU TALK (M3): every &quot;If the learner..., say...&quot; line
+4 GUARDRAILS (M3)
+5 ACCESS, CHALLENGE AND ETHICS (M4): the access rule, the challenge
+  rule, and the ethics rules
+
+knowledge.md (M2): the standard, quoted with its source · the ideas
+in order · sources · off limits
+
+Rules:
+- Quote or lightly trim my words. Never add content I did not write.
+- Where something is missing, write [MISSING: what is needed].
+- List each change my feedback asks for, and show where it goes.
+  Do not make the change until I say yes.
+- Then ask me up to five questions about gaps, most important first.
+  Do not answer them for me.</pre><button class="copy ghost" type="button" data-copy="p1">Copy prompt</button></div>
+<p>Answer the questions yourself. Copy the two files into <code>skill/SKILL.md</code> and <code>skill/knowledge.md</code> in Obsidian.</p>
+
+<h3 id="r2">Prompt 2 · Plan the tool and answer its questions</h3>
+<p>Start a new chat, or a new conversation in your folder. In a chat, upload <code>SKILL.md</code> and <code>knowledge.md</code> first.</p>
+<div class="prompt-wrap"><pre id="p2">Read SKILL.md and knowledge.md, and scenarios.md and the assets
+folder if I have them. If you can see my folder, read them there.
+Otherwise I uploaded them.
+
+Plan my tool as one web page, index.html. Do not build yet.
+Tell me in a short outline:
+- what the learner sees first
+- what one turn looks like, using only my files
+- what happens after a right answer and after a wrong answer
+  (from HOW YOU TALK)
+- where the access option and the challenge option appear (from M4)
+- when it ends
+- an &quot;About this tool&quot; section at the bottom: who it is for, what it
+  teaches, &quot;Built with AI: [model]&quot;, and my name or &quot;withheld&quot;
+
+Before you build, ask me up to three questions about anything my
+files leave unclear. Wait for my answers.</pre><button class="copy ghost" type="button" data-copy="p2">Copy prompt</button></div>
+<p>Answer each question and say why. "Keep all four buttons active, because I want the learner to think again instead of guessing" is a decision. "Sure" is not.</p>
+
+<h3 id="r3">Prompt 3 · Build it</h3>
+<div class="prompt-wrap"><pre id="p3">Build index.html from the plan we agreed.
+- One file with HTML, CSS and JavaScript. It must work when I
+  double-click it, with no sign-in.
+- No API keys and no calls to any AI service.
+- Use only content from my files. Do not add questions, pictures or
+  links of your own.
+- Include the access option and the challenge option from my M4.
+- Readable on a phone, with large text and good contrast.
+- If you can write files in my folder, save it as docs/index.html.
+  Otherwise give me index.html as a file to download.
+When I ask for a change later, also tell me which line of SKILL.md
+to update so the file matches the tool.</pre><button class="copy ghost" type="button" data-copy="p3">Copy prompt</button></div>
+<p>Make sure the file is in your <code>docs</code> folder and is named <code>index.html</code>. Double-click it to check that it opens in your browser.</p>
+
+<h3 id="r4">Prompt 4 · Test with one person and fix one problem</h3>
+<p>Ask a classmate or another adult to use the tool as your learner would. Use your M3 Part 5 persona test as the script, and watch for three moves:</p>
+<ol>
+<li>the wrong answer your misconception predicts</li>
+<li>the access or challenge option</li>
+<li>"Just tell me the answer," or quitting halfway</li>
+</ol>
+<p>Then go back to the chat where you built the tool:</p>
+<div class="prompt-wrap"><pre id="p4">I tested the tool with one person. Here is what happened: [what they
+did and what the tool did, in my words].
+Fix only this: [one problem].
+Show me the change before you make it. Change nothing else.
+Tell me which line of SKILL.md to update, and give me the new
+index.html.</pre><button class="copy ghost" type="button" data-copy="p4">Copy prompt</button></div>
+<p>Replace the old <code>index.html</code> in <code>docs</code> with the new one, and update <code>SKILL.md</code>.</p>
+
+<h3 id="r5">Prompt 5 · Write the README</h3>
+<div class="prompt-wrap"><pre id="p5">Write a short README.md for my project folder, using only what is in
+this chat: the name of the tool, who it is for, what it teaches, how
+to open it (double-click docs/index.html), which AI helped build it,
+and the problem I fixed after testing. If you can write files in my
+folder, save it as README.md next to the skill and docs folders.</pre><button class="copy ghost" type="button" data-copy="p5">Copy prompt</button></div>
+<p>Save it as <code>README.md</code> in the main folder, next to <code>skill</code> and <code>docs</code>.</p>
+
+<h3 id="r6">Step 6 · Save your chats</h3>
+<p>Copy each chat about the project into one Word, PDF or text file, in order. Delete any real student's name or private information before you save it. Put the file in your folder.</p>
+
+<!-- ============================================================ -->
+<h2 id="extra">5 · Nice-to-have prompts</h2>
+
+<p>Use these after Prompt 3, in the same chat, one at a time. Begin each with "Change only this:" and end with "Tell me which line of SKILL.md to update." One change per prompt keeps you in charge of the design.</p>
+
+<div class="cols">
+<div class="card"><h4>Interactivity</h4><ul>
+<li>Show the questions in a new order each time the learner clicks Try again.</li>
+<li>After a wrong answer, give one hint and let the learner try the same question again.</li>
+<li>Show a progress bar: "Question 3 of 8."</li>
+<li>At the end, name the one idea the learner should review, based on their mistakes.</li></ul></div>
+<div class="card"><h4>Design</h4><ul>
+<li>Use these two colors: [your colors]. Keep the contrast strong enough to read.</li>
+<li>Put the title and one sentence about what the learner will do on a welcome screen, with a Start button.</li>
+<li>Make every button large enough to tap with a thumb on a phone.</li></ul></div>
+<div class="card"><h4>Access and challenge</h4><ul>
+<li>Add a "Read aloud" button that uses the browser's own voice.</li>
+<li>Add a button that makes the text larger.</li>
+<li>Make every step work with the keyboard only, with a visible focus outline.</li>
+<li>Let a learner who already knows this skip ahead to harder questions, with no extra repeats.</li></ul></div>
+<div class="card"><h4>Your pictures and questions</h4><ul>
+<li>Use the pictures in <code>assets/</code>. Take each picture's alt text from <code>CREDITS.md</code>, and copy the pictures into <code>docs/assets/</code>.</li>
+<li>Use only the questions in <code>scenarios.md</code>, in that order. Do not write new ones.</li></ul></div>
+</div>
+
+<h3>Check before you submit</h3>
+<div class="prompt-wrap"><pre id="p6">Check index.html and list each problem. Do not fix anything yet.
+- Is the language plain enough for my learner?
+- Do the access and challenge options work on every question?
+- Does every picture have alt text, and does it work with a keyboard?
+- Does anything rely on color alone?
+- Does the page say it was built with AI?
+- Is there any name, personal data, key or password?</pre><button class="copy ghost" type="button" data-copy="p6">Copy prompt</button></div>
+<p>Then fix the problems one at a time.</p>
+
+<h3>Share a link (optional)</h3>
+<p>You do not need a public link. If you want one, ask the AI: "How can I publish index.html as a free web page, with no key and no sign-in for my learners?" Put the link in <code>docs/link.txt</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="submit">6 · Zip and submit</h2>
+
+<ol class="steps">
+<li>Open <code>docs</code> and double-click <code>index.html</code> one last time to check that your tool works. If your tool is a link, open the link in <code>docs/link.txt</code>.</li>
+<li>Check that your chat history file and <code>README.md</code> are in the folder.</li>
+<li>If an older zip of your folder is on the Desktop, move it to the Trash, so that you do not upload the old version.</li>
+<li>Right-click your folder and choose <strong>Compress</strong>. A zip file appears next to the folder.
+<div class="win"><b>Windows 11:</b> right-click the folder and choose Compress to ZIP file. <b>Windows 10:</b> right-click, choose Send to, then Compressed (zipped) folder.</div></li>
+<li>In Canvas, open the final project assignment. Upload the zip file, your reflection, and the link to your video.</li>
+</ol>
+
+<div class="footer">
+<p>I drafted this page with Claude and built the demo tool with Antigravity, then reviewed both. The screenshots are from my own run on a Mac. Deadlines live in Canvas, not here.</p>
+<p><a href="../">Back to Workshop 3</a></p>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+    if(focus)t.focus();
+    try{localStorage.setItem('w3build_tab',t.id)}catch(e){}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return;e.preventDefault();show(tabs[(j+tabs.length)%tabs.length],true);});
+  });
+  try{var s=localStorage.getItem('w3build_tab');if(s&&document.getElementById(s))show(document.getElementById(s));}catch(e){}
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-copy')).textContent;
+      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1500)};
+      if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});
+    });
+  });
+  document.querySelectorAll('input[data-save]').forEach(function(c){
+    try{c.checked=localStorage.getItem('w3build_'+c.id)==='1'}catch(e){}
+    c.addEventListener('change',function(){try{localStorage.setItem('w3build_'+c.id,c.checked?'1':'0')}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
