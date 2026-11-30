@@ -38,6 +38,30 @@ STEPS = {
   ("5.png", "Open the folder. You should see assets, docs, README.md and skill. SKILL.md and knowledge.md are inside skill.",
    "You see the same four items. Windows may hide the .md ending, so README.md can show as README. That is fine."),
  ]},
+"01_md-editor": {
+ "title": "Open your folder in Obsidian",
+ "intro": "About three minutes. Watch the Desktop video first: your my-tool-demo folder must be on the Desktop.",
+ "end": "Done. Next video: open the same folder in your building tool.",
+ "steps": [
+  ("1.png", "Search for Obsidian markdown editor and open obsidian.md. Obsidian is free.",
+   "Same on Windows."),
+  ("2.png", "Click Get Obsidian for macOS. The file goes to your Downloads folder.",
+   "The button says Get Obsidian for Windows. The installer, a file ending in .exe, goes to your Downloads folder."),
+  ("3.png", "Find the Obsidian file you downloaded. It ends in .dmg. Right-click it and choose Open.",
+   "Open Downloads in File Explorer and double-click the Obsidian .exe file. If Windows asks to allow the app to make changes, click Yes."),
+  ("4.png", "Drag Obsidian onto the Applications folder. Then open Obsidian from Applications. If your Mac asks whether to open an app from the internet, click Open.",
+   "There is nothing to drag. The installer runs by itself and opens Obsidian when it finishes."),
+  ("5.png", "The first time, Obsidian opens a welcome screen: go to the next step. If it opens an empty note instead, go to File, then Open Vault.",
+   "You also see the welcome screen the first time. If Obsidian opens a note instead, click the vault name at the bottom left and choose Manage vaults."),
+  ("6.png", "Next to Open folder as vault, click Open. A vault is just Obsidian's word for a folder.",
+   "Same on Windows."),
+  ("7.png", "Go to the Desktop, click the my-tool-demo folder (the folder, not the zip), and click Open. If Obsidian asks whether you trust the author, click Trust.",
+   "Click Desktop on the left, click my-tool-demo once, then click Select Folder. If Obsidian asks whether you trust the author, click Trust."),
+  ("8.png", "Your files appear on the left. Obsidian hides the .md ending, so SKILL is SKILL.md. Open skill and click SKILL or knowledge.",
+   "Same on Windows. Obsidian adds a hidden .obsidian folder to save its settings. Leave it alone; your tool ignores it."),
+  ("9.png", "Select the sample text under a heading and type your own. Obsidian saves as you type. There is no Save button.",
+   "Same on Windows. Never open these files in Word: Word adds formatting that the tool cannot read."),
+ ]},
 }
 
 def font(p, s): return ImageFont.truetype(p, s)
