@@ -125,7 +125,9 @@ def secs(*texts):
     return max(5.0, round(words / 2.6 + 2, 1))   # reading time plus a look at the picture
 
 def narration_durations(audio, cards):
-    """One card per spoken paragraph: cut at the middle of each pause of 1.2 s or more."""
+    """One card per spoken paragraph: cut at the middle of each pause of 1.2 s or more.
+    If <folder>/cuts.txt exists (one time in seconds per line), those cuts win: use it when
+    a pause inside a paragraph is as long as the pauses between paragraphs."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(audio), "-af", "silencedetect=noise=-35dB:d=1.2",
                         "-f", "null", "-"], capture_output=True, text=True).stderr
     import re
@@ -135,6 +137,9 @@ def narration_durations(audio, cards):
         60 * int(re.search(r"Duration: (\d+):(\d+)", r).group(2))
     nxt = starts[1:] + [total]                    # a "part" shorter than 1.5 s is a breath or a click
     cuts = [(s + e) / 2 for s, e, n in zip(starts, ends, nxt) if n - e >= 1.5]
+    manual = audio.parent.parent / "cuts.txt"
+    if manual.exists():
+        cuts = [float(x) for x in manual.read_text().split()]
     if len(cuts) != cards - 1:
         sys.exit(f"narration has {len(cuts)+1} spoken parts, the video has {cards} cards: re-record or adjust")
     marks = [0.0] + cuts + [total]

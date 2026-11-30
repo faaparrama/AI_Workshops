@@ -1,0 +1,78 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.600
+In this video, I show you how to open your project folder
+in Obsidian, a free Markdown editor.
+
+00:00:08.000 --> 00:00:12.200
+You need the my-tool-demo folder on your Desktop, from the last video.
+
+00:00:14.000 --> 00:00:20.400
+Step 1. Search for Obsidian markdown editor and open obsidian.md.
+
+00:00:23.000 --> 00:00:30.100
+Step 2. Click the big purple button.
+On a Mac, it says Get Obsidian for macOS.
+
+00:00:30.600 --> 00:00:36.200
+On Windows, it says Get Obsidian for Windows.
+The file goes to your Downloads folder.
+
+00:00:38.300 --> 00:00:44.400
+Step 3. On a Mac, find the file you downloaded.
+Right-click it and choose Open.
+
+00:00:44.800 --> 00:00:52.300
+On Windows, double-click it in the Downloads folder.
+If Windows asks to allow changes, click Yes.
+
+00:00:53.800 --> 00:01:01.400
+Step 4. On a Mac, drag Obsidian onto the Applications folder.
+Then open Obsidian from Applications.
+
+00:01:02.200 --> 00:01:06.500
+On Windows, there is nothing to drag.
+The installer opens Obsidian by default.
+
+00:01:08.500 --> 00:01:12.700
+Step 5. The first time, Obsidian shows you a welcome screen.
+
+00:01:13.100 --> 00:01:18.500
+If it opens an empty note instead, on a Mac, go to File, then Open Vault.
+
+00:01:19.300 --> 00:01:25.000
+On Windows, click the vault name at the bottom and choose Manage vaults.
+
+00:01:27.800 --> 00:01:35.700
+Step 6. Next to Open folder as vault, click Open.
+A vault is just Obsidian's word for a folder.
+
+00:01:36.900 --> 00:01:45.200
+Step 7. Go to the Desktop and click the my-tool-demo folder.
+The folder, not the zip file.
+
+00:01:46.000 --> 00:01:55.100
+Then click Open. On Windows, the button says Select Folder.
+If Obsidian asks whether you trust the author, click Trust.
+
+00:01:56.900 --> 00:02:05.100
+Step 8. Your files appear on the left.
+Obsidian hides the .md ending, so SKILL here is your SKILL file.
+
+00:02:05.700 --> 00:02:08.500
+Open the skill folder and click SKILL or knowledge.
+
+00:02:10.800 --> 00:02:19.700
+Step 9. Select the sample text under the heading and type your own text.
+This text comes from the milestones you already wrote.
+
+00:02:20.400 --> 00:02:24.000
+Obsidian saves as you type. There is no Save button.
+
+00:02:24.500 --> 00:02:28.800
+Please never open these files in Word.
+Word adds formatting your tool cannot read.
+
+00:02:31.100 --> 00:02:36.000
+And that's it. In the next video, I will show you
+the same folder in the building tool.
