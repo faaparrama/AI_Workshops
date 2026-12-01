@@ -31,6 +31,17 @@ html:not(.js) .no-js-label{display:block;font-family:Georgia,serif;font-size:1.3
 html:not(.js) .tabs{display:none}
 .prompt-wrap{position:relative}
 video{width:100%;height:auto;border-radius:8px;background:#000}
+.sidenav{display:none}
+@media (min-width:1200px){
+  .sidenav{display:block;position:fixed;top:2rem;left:calc(50% - 22rem - 15rem);width:13rem;font-size:.9em}
+  .sidenav p{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+  .sidenav ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--rule)}
+  .sidenav a{display:block;padding:.35em .8em;margin-left:-3px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;line-height:1.3}
+  .sidenav a:hover{color:var(--maroon)}
+  .sidenav a[aria-current=true]{border-left-color:var(--maroon);color:var(--maroon);font-weight:700}
+  .toc{display:none}
+}
+
 """
 
 
@@ -163,6 +174,18 @@ HTML = r'''<!DOCTYPE html>
 <style>__CSS__ __EXTRA__</style>
 </head>
 <body>
+
+<nav class="sidenav" aria-label="Sections">
+  <p>Sections</p>
+  <ol>
+    <li><a href="#setup">1 · Put your folder on the Desktop</a></li>
+    <li><a href="#input">2 · Your milestones are the input</a></li>
+    <li><a href="#tool">3 · Choose your tool</a></li>
+    <li><a href="#prompts">4 · The required prompts</a></li>
+    <li><a href="#extra">5 · Nice-to-have prompts</a></li>
+    <li><a href="#submit">6 · Zip and submit</a></li>
+  </ol>
+</nav>
 
 <header class="head">
   <p class="moment">EPY 3143 · Workshop 5 · Assembly · Self-guided</p>
@@ -434,6 +457,14 @@ __P6__
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  var links=[].slice.call(document.querySelectorAll('.sidenav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function mark(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i});
+    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  window.addEventListener('scroll',mark,{passive:true});mark();
   function show(t,focus){
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
       document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
