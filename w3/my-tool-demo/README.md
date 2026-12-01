@@ -11,7 +11,7 @@ The tool in this demo is made up: **Where Does Confidence Come From?**, a sorter
 ```
 my-tool/
   skill/
-    SKILL.md        required · LEARNER · TASK · HOW YOU TALK · guardrails
+    SKILL.md        required · LEARNER · TASK · HOW YOU TALK · guardrails · ACCESS, CHALLENGE AND ETHICS
     knowledge.md    required · standard · ideas · sources · off limits
   assets/           optional · pictures, icons, audio · CREDITS.md · links.md
   docs/             the agent builds the page here. Leave it empty.
@@ -21,7 +21,7 @@ my-tool/
 
 ## Check before an agent opens it
 
-- [ ] `skill/SKILL.md` has all four parts: LEARNER, TASK, HOW YOU TALK, guardrails.
+- [ ] `skill/SKILL.md` has all five parts: LEARNER, TASK, HOW YOU TALK, guardrails, and ACCESS, CHALLENGE AND ETHICS.
 - [ ] LEARNER names the misconception the way a learner would say it.
 - [ ] HOW YOU TALK has at least three "If the learner…, say…" lines. That part is your M3.
 - [ ] `skill/knowledge.md` quotes a standard and names its source.
@@ -42,4 +42,4 @@ Welcome, not required.
 
 ## Next
 
-Workshop 3 is about `SKILL.md`. The build kit in `lane_c/` takes this folder to a live website.
+Workshop 5, Assembly, takes this folder to a working tool in Antigravity, ChatGPT, Claude or OpenCode.

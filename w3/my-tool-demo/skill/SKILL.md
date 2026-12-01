@@ -1,6 +1,6 @@
 # Where Does Confidence Come From? — SKILL.md
 
-*Required. Keep the four headings and replace everything under them with your tool: your learner, your task, how your tool talks, your guardrails.*
+*Required. Keep the headings and replace everything under them with your tool: your learner (M1), your task (M2), how your tool talks and its guardrails (M3), and its access, challenge and ethics rules (M4).*
 
 A static page. Every answer can be checked, so no AI runs while a learner uses it.
 
@@ -42,3 +42,18 @@ Use only the eight scenes in `scenarios.md`, in that order. Do not write new one
 - Build only inside `docs/`: one `index.html` in plain HTML, CSS and JavaScript. Copy the pictures it uses into `docs/assets/`: only `docs/` goes online.
 - No keys. No calls to any AI service. No sign-in. Nothing the learner types leaves the page.
 - Before you change anything outside `docs/`, stop and ask.
+
+## 5 · ACCESS, CHALLENGE AND ETHICS
+
+Access: a learner who has trouble reading long text reaches the same goal by pressing **Read aloud** beside each scene and each piece of feedback. It uses the browser's own voice. Every learner sees it, so nobody has to ask for it. It never lowers the question: the learner still decides where the confidence came from.
+
+Challenge: when the learner gets a scene right on the first try, show an optional box, "Which words in the scene told you?" Then show the one-line why from `scenarios.md`, so the learner can compare. It never adds new scenes.
+
+Both together: a learner who opens the challenge box can still press Read aloud, and the tool still asks where the confidence came from. The tool never asks for a label.
+
+Ethics:
+- Label: every option is open to every learner. The page never asks about a diagnosis or guesses one.
+- Data: no sign-in, and nothing is saved. The challenge box says that nothing typed is saved. Learners never enter their name.
+- Disclosure: "About this tool" at the bottom says "Built with AI" and names the model.
+- Honesty: the page never claims to be a teacher, and never claims a feeling.
+- Fairness: the scenes use different names, activities and settings, so no one group is always the person who struggles.
