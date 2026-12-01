@@ -256,8 +256,8 @@ HTML = r'''<!DOCTYPE html>
 <!-- ============================================================ -->
 <h2 id="tool">3 · Choose your tool</h2>
 
-<p>All four tools are free to start, and they work in two ways. <strong>Antigravity, ChatGPT and OpenCode</strong> are apps with an agent: they open your folder, read your files and write <code>docs/index.html</code> themselves. <strong>Claude</strong> is a chat in your browser: you upload your two files and download the page. If you would rather not install an app, choose Claude.</p>
-<div class="keyline"><span class="tag">Edit your files in the app</span><p>Antigravity, ChatGPT and OpenCode show your folder's files inside the app. You can open <code>SKILL.md</code> or <code>knowledge.md</code> there and edit it directly, just as you would in Obsidian. This saves a step when the agent tells you which line of SKILL.md to update. Save the file before you ask the agent to rebuild, so it reads your new version.</p></div>
+<p>All four tools are apps with an agent. Each one opens your folder, reads your files and writes <code>docs/index.html</code> itself, so you never upload or download a file. The steps differ only in where you click. Choose the one you can install, and keep the others as a backup.</p>
+<div class="keyline"><span class="tag">Edit your files in the app</span><p>These apps show your folder's files inside the app. You can open <code>SKILL.md</code> or <code>knowledge.md</code> there and edit it directly, just as you would in Obsidian. This saves a step when the agent tells you which line of SKILL.md to update. Save the file before you ask the agent to rebuild, so it reads your new version.</p></div>
 
 <div class="tabs" role="tablist" aria-label="Choose your tool">
   <button role="tab" id="t-ag" aria-controls="ag" aria-selected="true" type="button">Antigravity</button>
@@ -341,17 +341,30 @@ __LOCALHOST__
 
 <section role="tabpanel" id="cl" aria-labelledby="t-cl" tabindex="0" hidden>
 <h3 class="no-js-label">Claude</h3>
-<p>Claude works in your browser. It shows the page it builds beside the chat, so you can try the tool before you download it. A free account is enough, but it limits how many messages you can send in a few hours. If you reach the limit, wait and continue.</p>
+<p>I built the demo tool with the Claude desktop app, which can work inside a folder on your computer. I recorded these screenshots on a Mac.</p>
 <ol class="steps">
-<li>Go to <a href="https://claude.ai">claude.ai</a> and sign in.</li>
-<li>Open a new chat and do <a href="#r1">Prompt 1</a>. Save your two files in Obsidian.</li>
-<li>Open a new chat. Click <strong>+</strong> next to the chat box to add files, or drag them into the box. In your folder, open <code>skill</code> and choose <code>SKILL.md</code> and <code>knowledge.md</code>, and <code>scenarios.md</code> and your pictures if you have them.</li>
-<li>Paste <a href="#r2">Prompt 2</a> and send it. Answer every question, and say why.</li>
-<li>Paste <a href="#r3">Prompt 3</a>. Claude opens the page in a panel beside the chat. Try it there.</li>
-<li>Download the file from that panel. Move it into your <code>docs</code> folder and make sure it is named <code>index.html</code>. Double-click it to check that your tool opens.</li>
+<li>Download the Claude app from <a href="https://claude.ai/download">claude.ai/download</a>, install it, and sign in.</li>
+<li>Open Claude. Under the chat box, click <strong>Project or folder</strong> and choose to add a folder.
+__C1__</li>
+<li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
+<div class="win"><b>Windows:</b> the button says Select Folder.</div>
+__C2__</li>
+<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> and send it. Your folder appears above your message, and Claude lists the files it read.
+__C3__</li>
+<li>Read the plan and the questions. Claude also says what it will assume if you do not answer. Answer every question, and say why.
+__C4__</li>
+<li>Paste <a href="#r3">Prompt 3</a>. Claude builds <code>docs/index.html</code>, checks it, and lists the choices it made that your files did not settle. Read that list carefully: each choice is a design decision that you can accept or change.
+__C5__</li>
+<li>When I saw that Claude had written some lines itself, I sent Prompt 3 again and asked for a rebuild. Claude replaced its own wording with wording from my files. A request like this is evidence of your revision.
+__C6__
+__C7__</li>
+<li>Open the <code>docs</code> folder in Finder and double-click <code>index.html</code>. Your tool opens in the browser.
+<div class="win"><b>Windows:</b> open the folder in File Explorer. Windows may show the file as <code>index</code> with a browser icon.</div>
+__C8__
+__C9__</li>
 </ol>
-__ONLYCODE__
-<p><strong>Save the chat.</strong> Copy the conversation into your chat history file. You can also click <strong>Share</strong> and paste the link into the same file.</p>
+__LOCALHOST__
+<p><strong>Save the chat.</strong> Your chat stays under Recents on the left. Copy each of your prompts and each reply into your chat history file, in order. The copy icon under a reply copies all of it.</p>
 </section>
 
 <section role="tabpanel" id="oc" aria-labelledby="t-oc" tabindex="0" hidden>
@@ -380,7 +393,7 @@ __P1__
 <p>Answer the questions yourself. Copy the two files into <code>skill/SKILL.md</code> and <code>skill/knowledge.md</code> in Obsidian.</p>
 
 <h3 id="r2">Prompt 2 · Plan the tool and answer its questions</h3>
-<p>Start a new chat, or a new conversation in your folder. In a chat, upload <code>SKILL.md</code> and <code>knowledge.md</code> first.</p>
+<p>Start a new conversation in your app, with your folder open.</p>
 __P2__
 <p>Answer each question and say why. "Keep all four buttons active, because I want the learner to think again instead of guessing" is a decision. "Sure" is not.</p>
 
@@ -496,6 +509,26 @@ __P6__
 </html>
 '''
 
+CSHOTS = {
+    1: ("The Claude app's chat box, with a Project or folder menu below it.", "Project or folder, under the chat box."),
+    2: ("A Mac file window titled Add folders to this session, open to the Desktop, with my-tool-demo selected.",
+        "Choose the folder, not the zip."),
+    3: ("My Prompt 2 with the my-tool-demo folder attached above it, and Claude's reply listing the files it read and the start of its plan.",
+        "Claude names the files it read, then plans."),
+    4: ("Claude's three questions about the access and challenge options, the author line and an old docs/index.html, its default assumptions, and my answers below.",
+        "The questions, Claude's defaults, and my answers."),
+    5: ("Claude's report after the build: what it tested, and a list headed I made these choices that your files didn't settle.",
+        "Read the choices Claude made on its own."),
+    6: ("My Prompt 3 sent again as a rebuild, and Claude's reply that it will replace two lines it wrote itself with wording from my files.",
+        "I asked for a rebuild."),
+    7: ("Claude's summary of the rebuild: one file, no keys, only my content, the access and challenge options, and phone settings.",
+        "The rebuild, checked against my rules."),
+    8: ("The finished tool: Scene 1 of 8, a Read aloud button, Rosa's scene, four answer buttons, and feedback that begins You found it.",
+        "The tool after a right answer."),
+    9: ("The optional box Which words in the scene told you?, a Compare with the why button, the one-line why, and the About this tool section.",
+        "The challenge box and the About section."),
+}
+
 GSHOTS = {
     1: ("The ChatGPT app with Codex selected at the top left, the heading What should we build?, and a Choose project bar above the chat box.",
         "Codex in the ChatGPT app."),
@@ -550,6 +583,8 @@ SHOTS = {
 page = HTML.replace("__CSS__", CSS).replace("__EXTRA__", EXTRA_CSS)
 for n, (alt, cap) in SHOTS.items():
     page = page.replace(f"__S{n}__", shot(f"ag{n:02d}", alt, cap))
+for n, (alt, cap) in CSHOTS.items():
+    page = page.replace(f"__C{n}__", shot(f"cl{n:02d}", alt, cap))
 for n, (alt, cap) in GSHOTS.items():
     page = page.replace(f"__G{n}__", shot(f"gpt{n:02d}", alt, cap))
 page = page.replace("__LOCALHOST__", LOCALHOST).replace("__ONLYCODE__", ONLY_CODE)
