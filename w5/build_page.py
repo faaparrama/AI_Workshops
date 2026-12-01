@@ -181,8 +181,8 @@ HTML = r'''<!DOCTYPE html>
     <li><a href="#setup">1 · Put your folder on the Desktop</a></li>
     <li><a href="#input">2 · Your milestones are the input</a></li>
     <li><a href="#tool">3 · Choose your tool</a></li>
-    <li><a href="#prompts">4 · The required prompts</a></li>
-    <li><a href="#extra">5 · Nice-to-have prompts</a></li>
+    <li><a href="#prompts">4 · Prompts for the required steps</a></li>
+    <li><a href="#extra">5 · Prompts for extras</a></li>
     <li><a href="#submit">6 · Zip and submit</a></li>
   </ol>
 </nav>
@@ -197,8 +197,8 @@ HTML = r'''<!DOCTYPE html>
   <li><a href="#setup">Put your folder on the Desktop</a></li>
   <li><a href="#input">Your milestones are the input</a></li>
   <li><a href="#tool">Choose your tool</a></li>
-  <li><a href="#prompts">The required prompts</a></li>
-  <li><a href="#extra">Nice-to-have prompts</a></li>
+  <li><a href="#prompts">Prompts for the required steps</a></li>
+  <li><a href="#extra">Prompts for extras</a></li>
   <li><a href="#submit">Zip and submit</a></li>
 </ol>
 
@@ -383,9 +383,24 @@ __LOCALHOST__
 </section>
 
 <!-- ============================================================ -->
-<h2 id="prompts">4 · The required prompts</h2>
+<h2 id="prompts">4 · Prompts for the required steps</h2>
 
-<p>Do them in order. Paste one prompt, read what comes back, decide, and then move on. Save every chat as you go.</p>
+<p>The steps are required. The prompts are suggestions. You can paste them as they are, change their words, or write your own, as long as you finish each step: your two files, a plan, a build, a test with one person and one fix, a README, and your saved chats. Prompts you write yourself count as evidence in your chat history, just like mine.</p>
+
+<div class="keyline">
+<span class="tag">What makes a prompt work</span>
+<ul class="rules">
+<li><strong>Point to your files.</strong> Name SKILL.md and knowledge.md, and say "use only my files," so the AI builds from your milestones instead of inventing content.</li>
+<li><strong>Give one job per prompt.</strong> Plan, build, or fix one thing. A prompt that asks for everything at once is hard to check.</li>
+<li><strong>Ask for a plan and questions before the build.</strong> A plan you can read is cheaper to change than a page you have to rebuild.</li>
+<li><strong>Say what done looks like.</strong> One file, no keys, readable on a phone, and the access and challenge options from your M4.</li>
+<li><strong>Answer with a decision and a reason.</strong> "Keep all four buttons, because I want the learner to think again" teaches the AI your design, and it shows me your thinking.</li>
+<li><strong>Describe a problem in your own words.</strong> Say what the tool did and what you wanted instead, then ask for that one change.</li>
+<li><strong>Check the result yourself.</strong> Open the page and try it as your learner would. The AI's report that it works is not a test.</li>
+</ul>
+</div>
+
+<p>Work in order. Paste one prompt, read what comes back, decide, and then move on. Save every chat as you go.</p>
 
 <h3 id="r1">Prompt 1 · Turn your milestones into the two files</h3>
 <p>Use any chat. Paste the prompt, then paste your M1, M2, M3 and M4 below it, and then the feedback you received.</p>
@@ -420,9 +435,9 @@ __P5__
 <p>Copy each chat about the project into one Word, PDF or text file, in order. Delete any real student's name or private information before you save it. Put the file in your folder.</p>
 
 <!-- ============================================================ -->
-<h2 id="extra">5 · Nice-to-have prompts</h2>
+<h2 id="extra">5 · Prompts for extras</h2>
 
-<p>Use these after Prompt 3, in the same chat, one at a time. Begin each with "Change only this:" and end with "Tell me which line of SKILL.md to update." One change per prompt keeps you in charge of the design.</p>
+<p>These are ideas, not requirements. Use them after Prompt 3, in the same chat, one at a time, or write your own in the same pattern. Begin each with "Change only this:" and end with "Tell me which line of SKILL.md to update." One change per prompt keeps you in charge of the design.</p>
 
 <div class="cols">
 <div class="card"><h4>Interactivity</h4><ul>
