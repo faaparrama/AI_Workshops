@@ -34,12 +34,11 @@ video{width:100%;height:auto;border-radius:8px;background:#000}
 """
 
 
-def shot(n, alt, cap):
-    w, h = {1: (1200, 628), 2: (990, 600), 3: (1200, 553), 4: (1200, 331), 5: (1200, 622),
-            6: (1200, 631), 7: (1200, 666), 8: (1200, 1045), 9: (1200, 841), 10: (1200, 1050),
-            12: (1200, 1071), 13: (904, 658), 14: (1200, 485), 15: (1200, 1377)}[n]
-    return (f'<figure class="shot"><img src="img/ag{n:02d}.webp" width="{w}" height="{h}" loading="lazy" '
-            f'alt="{html.escape(alt)}"><figcaption>{cap}</figcaption></figure>')
+def shot(name, alt, cap):
+    from PIL import Image
+    w, h = Image.open(os.path.join(HERE, "img", f"{name}.webp")).size
+    return (f'<figure class="shot"><a href="img/{name}.webp"><img src="img/{name}.webp" width="{w}" height="{h}" '
+            f'loading="lazy" alt="{html.escape(alt)}"></a><figcaption>{cap}</figcaption></figure>')
 
 
 PROMPT_N = [0]
@@ -234,7 +233,7 @@ HTML = r'''<!DOCTYPE html>
 <!-- ============================================================ -->
 <h2 id="tool">3 · Choose your tool</h2>
 
-<p>All four tools are free to start. Two kinds work differently. <strong>Antigravity and OpenCode</strong> are agents: they open your folder, read your files and write <code>docs/index.html</code> themselves. <strong>ChatGPT and Claude</strong> are chats in your browser: you upload your two files and download the page. If you have never installed an app like this, choose a chat.</p>
+<p>All four tools are free to start, and they work in two ways. <strong>Antigravity, ChatGPT and OpenCode</strong> are apps with an agent: they open your folder, read your files and write <code>docs/index.html</code> themselves. <strong>Claude</strong> is a chat in your browser: you upload your two files and download the page. If you would rather not install an app, choose Claude.</p>
 
 <div class="tabs" role="tablist" aria-label="Choose your tool">
   <button role="tab" id="t-ag" aria-controls="ag" aria-selected="true" type="button">Antigravity</button>
@@ -282,17 +281,38 @@ __LOCALHOST__
 
 <section role="tabpanel" id="gpt" aria-labelledby="t-gpt" tabindex="0" hidden>
 <h3 class="no-js-label">ChatGPT</h3>
-<p>ChatGPT works in your browser. You upload your files and download the page it builds. A free account is enough, but it limits how many files and messages you can send each day. If you reach the limit, continue the next day.</p>
+<p>I built the demo tool with Codex, the agent inside the ChatGPT app. I recorded these screenshots on a Mac with a free account, so you can ignore the Get Plus button.</p>
 <ol class="steps">
-<li>Go to <a href="https://chatgpt.com">chatgpt.com</a> and sign in.</li>
-<li>Open a new chat and do <a href="#r1">Prompt 1</a>. Save your two files in Obsidian.</li>
-<li>Open a new chat. Click <strong>+</strong> next to the chat box and add files. In your folder, open <code>skill</code> and choose <code>SKILL.md</code> and <code>knowledge.md</code>, and <code>scenarios.md</code> and your pictures if you have them.</li>
-<li>Paste <a href="#r2">Prompt 2</a> and send it. Answer every question, and say why.</li>
-<li>Paste <a href="#r3">Prompt 3</a>. ChatGPT gives you <code>index.html</code> as a file. Click it to download.</li>
-<li>Move <code>index.html</code> from Downloads into your <code>docs</code> folder. If an old one is there, replace it. Double-click it to check that your tool opens.</li>
+<li>Download the ChatGPT app from <a href="https://chatgpt.com/download">chatgpt.com/download</a>, install it, and sign in.</li>
+<li>Open the app and choose <strong>Codex</strong> at the top left. Codex is the part of ChatGPT that can open a folder.
+__G1__</li>
+<li>Create a project: click <strong>Choose project</strong> above the chat box. Type a name for your project, and next to Source folders click <strong>Add</strong>.
+__G2__</li>
+<li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
+<div class="win"><b>Windows:</b> the button says Select Folder.</div>
+__G3__</li>
+<li>Check that your folder is listed, and click <strong>Create project</strong>.
+__G4__</li>
+<li>ChatGPT asks whether you trust the folder, because its agent can read and change the files in it. Your folder holds only your own files, so click <strong>Trust folder</strong>.
+__G5__</li>
+<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> into the chat box and send it. You do not upload anything, because the agent can read your folder.
+__G6__</li>
+<li>Read the plan, then the questions at the end. Here the agent asked for my M4 access and challenge rules, because my demo file did not have them. Your SKILL.md should.
+__G7__</li>
+<li>Answer every question, and say why. A reason shows that you made the decision.
+__G8__</li>
+<li>Paste <a href="#r3">Prompt 3</a>. The agent confirms the plan and starts to build. My build took about six minutes.
+__G9__</li>
+<li>When it finishes, the agent says what it built, and <code>docs/index.html</code> appears in the file list on the right.
+__G10__</li>
+<li>ChatGPT can show the tool in a panel. Click <code>docs/index.html</code> in the file list to try it there.
+__G11__</li>
+<li>Open the <code>docs</code> folder in Finder and double-click <code>index.html</code>. Your tool opens in the browser.
+<div class="win"><b>Windows:</b> open the folder in File Explorer. Windows may show the file as <code>index</code> with a browser icon.</div>
+__S13__</li>
 </ol>
-__ONLYCODE__
-<p><strong>Save the chat.</strong> Copy the conversation into your chat history file. You can also click <strong>Share</strong> and paste the link into the same file.</p>
+__LOCALHOST__
+<p><strong>Save the chat.</strong> Your chat stays under your project on the left. Copy each of your prompts and each reply into your chat history file, in order. The copy icon under a reply copies all of it.</p>
 </section>
 
 <section role="tabpanel" id="cl" aria-labelledby="t-cl" tabindex="0" hidden>
@@ -444,6 +464,28 @@ __P6__
 </html>
 '''
 
+GSHOTS = {
+    1: ("The ChatGPT app with Codex selected at the top left, the heading What should we build?, and a Choose project bar above the chat box.",
+        "Codex in the ChatGPT app."),
+    2: ("A Create project window with a Project name box, Source folders, and an Add button.", "Name the project, then Add."),
+    3: ("A Mac file window open to the Desktop, with the my-tool-demo folder selected.", "Choose the folder, not the zip."),
+    4: ("The Create project window with a project name and my-tool-demo listed under Source folders.",
+        "Your folder is listed. Then click Create project."),
+    5: ("A window titled Trust this folder? that says ChatGPT can read, edit and run files in the folder, with a Trust folder button.",
+        "Trust your own folder."),
+    6: ("The project's empty chat with the Prompt 2 text pasted into the chat box.", "Prompt 2, pasted."),
+    7: ("The agent's plan outline and three questions, including a request for the M4 access and challenge options.",
+        "The plan and the agent's questions."),
+    8: ("My typed answers: a Read aloud button for access, an optional Which words told you box for challenge, finish all eight scenes, and the About line.",
+        "My answers. Each one gives a decision and a reason."),
+    9: ("The agent confirms the plan in four points, Prompt 3 is sent, and the agent reports that it is building the offline page.",
+        "The agent confirms the plan, then builds."),
+    10: ("The agent's summary after six minutes, with SKILL.md open on the right and docs/index.html in the file list.",
+         "Built. docs/index.html is in the file list."),
+    11: ("The finished tool open in a panel inside the app: Scene 1 of 8, a Read aloud button, the Rosa scene and four answer buttons.",
+         "The tool, with its Read aloud button."),
+}
+
 SHOTS = {
     1: ("Antigravity's start screen, with New Conversation and Projects on the left and a chat box at the bottom.",
         "Antigravity's start screen."),
@@ -475,7 +517,9 @@ SHOTS = {
 
 page = HTML.replace("__CSS__", CSS).replace("__EXTRA__", EXTRA_CSS)
 for n, (alt, cap) in SHOTS.items():
-    page = page.replace(f"__S{n}__", shot(n, alt, cap))
+    page = page.replace(f"__S{n}__", shot(f"ag{n:02d}", alt, cap))
+for n, (alt, cap) in GSHOTS.items():
+    page = page.replace(f"__G{n}__", shot(f"gpt{n:02d}", alt, cap))
 page = page.replace("__LOCALHOST__", LOCALHOST).replace("__ONLYCODE__", ONLY_CODE)
 for k, p in [("__P1__", P_GATHER), ("__P2__", P_PLAN), ("__P3__", P_BUILD), ("__P4__", P_FIX),
              ("__P5__", P_README), ("__P6__", P_CHECK)]:
