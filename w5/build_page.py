@@ -258,7 +258,16 @@ HTML = r'''<!DOCTYPE html>
 <!-- ============================================================ -->
 <h2 id="tool">3 · Choose your tool</h2>
 
-<p>All four tools are apps with an agent, and all four can be used for free. Each one opens your folder, reads your files and writes <code>docs/index.html</code> itself, so you never upload or download a file. The steps differ only in where you click. Choose the one you can install, and keep the others as a backup.</p>
+<p>All four tools are apps with an agent. Each one opens your folder, reads your files and writes <code>docs/index.html</code> itself, so you never upload or download a file. The steps differ only in where you click. Choose the one you can install, and keep the others as a backup.</p>
+
+<div class="keyline"><span class="tag">You do not need to pay</span>
+<p>I do not expect you to pay for any of these services. Each one has a free option that is enough for this project:</p>
+<ul class="rules">
+<li><strong>Antigravity:</strong> free with a Google account.</li>
+<li><strong>ChatGPT and Claude:</strong> their free plans work.</li>
+<li><strong>OpenCode:</strong> offers its own free models, and it connects to more AI providers than the other three.</li>
+</ul>
+<p>Free plans limit how much you can send in a day or a few hours. If you reach a limit, wait and continue, or switch to another app with the same folder.</p></div>
 <div class="keyline"><span class="tag">Edit your files in the app</span><p>These apps show your folder's files inside the app. You can open <code>SKILL.md</code> or <code>knowledge.md</code> there and edit it directly, just as you would in Obsidian. This saves a step when the agent tells you which line of SKILL.md to update. Save the file before you ask the agent to rebuild, so it reads your new version.</p></div>
 
 <div class="tabs" role="tablist" aria-label="Choose your tool">
