@@ -305,7 +305,7 @@ __G8__</li>
 __G9__</li>
 <li>When it finishes, the agent says what it built, and <code>docs/index.html</code> appears in the file list on the right.
 __G10__</li>
-<li>ChatGPT can show the tool in a panel. Click <code>docs/index.html</code> in the file list to try it there.
+<li>ChatGPT can show the tool in a side panel. Click <code>docs/index.html</code> in the file list to try it there. To open or hide the side panel, click the panel icon at the right end of the top bar.
 __G11__</li>
 <li>Open the <code>docs</code> folder in Finder and double-click <code>index.html</code>. Your tool opens in the browser.
 <div class="win"><b>Windows:</b> open the folder in File Explorer. Windows may show the file as <code>index</code> with a browser icon.</div>
