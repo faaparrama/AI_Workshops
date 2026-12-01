@@ -283,7 +283,7 @@ __LOCALHOST__
 <h3 class="no-js-label">ChatGPT</h3>
 <p>I built the demo tool with Codex, the agent inside the ChatGPT app. I recorded these screenshots on a Mac with a free account, so you can ignore the Get Plus button.</p>
 <ol class="steps">
-<li>Download the ChatGPT app from <a href="https://chatgpt.com/download">chatgpt.com/download</a>, install it, and sign in.</li>
+<li>Download the ChatGPT app from <a href="https://chatgpt.com/codex/">chatgpt.com/codex</a>, install it, and sign in.</li>
 <li>Open the app and choose <strong>Codex</strong> at the top left. Codex is the part of ChatGPT that can open a folder.
 __G1__</li>
 <li>Create a project: click <strong>Choose project</strong> above the chat box. Type a name for your project, and next to Source folders click <strong>Add</strong>.
