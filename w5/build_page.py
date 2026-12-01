@@ -208,6 +208,7 @@ HTML = r'''<!DOCTYPE html>
 <p>Every tool on this page works from one folder on your Desktop. You also need a Markdown editor, so that you can type your milestones into the <code>.md</code> files. I use Obsidian, which is free. Do both before you choose a tool.</p>
 
 <details><summary>Put the my-tool-demo folder on the Desktop (2 min)</summary>
+<p>In this video, I download <code>my-tool-demo.zip</code> from Canvas and unzip it on the Desktop. The zip is only a package for the download. Every app on this page opens the folder inside it, so you work in the folder and never in the zip.</p>
 <video controls preload="none" playsinline width="1280" height="720"><source src="../w3/setup_demos/00_desktop-folder/00_desktop-folder.mp4" type="video/mp4"><track kind="captions" src="../w3/setup_demos/00_desktop-folder/captions.vtt" srclang="en" label="English" default></video>
 <ol class="steps">
 <li>In Canvas, open the Week 13 module and click <strong>my-tool-demo.zip</strong>. Canvas says the file cannot be displayed. That is normal: click Download.</li>
@@ -219,6 +220,7 @@ HTML = r'''<!DOCTYPE html>
 </details>
 
 <details><summary>Open the folder in Obsidian (3 min)</summary>
+<p>In this video, I install Obsidian and open the same folder in it. Your files are Markdown: plain text, with a few symbols such as <code>#</code> for headings. The AI reads that text directly, so you edit the files in a Markdown editor. Word adds hidden formatting that your tool cannot read.</p>
 <video controls preload="none" playsinline width="1280" height="720"><source src="../w3/setup_demos/01_md-editor/01_md-editor.mp4" type="video/mp4"><track kind="captions" src="../w3/setup_demos/01_md-editor/captions.vtt" srclang="en" label="English" default></video>
 <ol class="steps">
 <li>Go to <a href="https://obsidian.md">obsidian.md</a> and click Get Obsidian.</li>
