@@ -377,14 +377,14 @@ __O1__</li>
 <li>Choose a model. You have two options.
 <ul>
 <li><strong>OpenCode's own free models.</strong> Pick any model marked free in the model list under the chat box. You do not need to set anything up.</li>
-<li><strong>OpenRouter, which I used.</strong> Create a free account at <a href="https://openrouter.ai">openrouter.ai</a>, open Keys, and create a key. Then follow the next three steps.</li>
+<li><strong>OpenRouter, which I used.</strong> Email me, and I will send you a key. Then follow the next three steps.</li>
 </ul></li>
 <li>In OpenCode, click <strong>Settings</strong>, then <strong>Providers</strong>. Next to OpenRouter, click <strong>Connect</strong>.
 __O2__
 __O3__</li>
-<li>Paste your OpenRouter key and click <strong>Continue</strong>. Paste your key only into this box. Never paste it into the chat, a file in your folder, or anything you submit.
+<li>Paste the key I sent you and click <strong>Continue</strong>. Paste it only into this box. Never paste it into the chat, a file in your folder, or anything you submit, and do not share it.
 __O4__</li>
-<li>Choose <strong>Nemotron 3.5 Super VL (free)</strong> and click Continue. It is a very good model for this project, and it costs nothing. If you run out of free requests and need credits, email me.
+<li>Choose <strong>Nemotron 3.5 Super VL (free)</strong> and click Continue. It is a very good model for this project, and it costs nothing. If it stops answering because you reached the free limit, email me.
 __O5__</li>
 <li>Click <strong>Back to app</strong>. Next to Projects, click the folder icon with a plus sign: Add project.
 __O6__</li>
