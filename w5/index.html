@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build your tool</title>
-<meta name="description" content="EPY 3143 Workshop 3 build guide: from your four milestones to a working tool, in Antigravity, ChatGPT, Claude or OpenCode, then zip it and submit.">
+<title>Assembly: build your tool</title>
+<meta name="description" content="EPY 3143 Workshop 5, Assembly: from your four milestones to a working tool, in Antigravity, ChatGPT, Claude or OpenCode, then zip it and submit.">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
@@ -128,8 +128,8 @@ video{width:100%;height:auto;border-radius:8px;background:#000}
 <body>
 
 <header class="head">
-  <p class="moment">EPY 3143 · Workshop 3 · Build guide</p>
-  <h1>Build your tool</h1>
+  <p class="moment">EPY 3143 · Workshop 5 · Assembly · Self-guided</p>
+  <h1>Assembly: build your tool</h1>
   <p class="sub">This page takes you from your four milestones to a working tool in your folder, and then to a zip file in Canvas. Choose one of four AI tools. The steps and the prompts are the same for all of them.</p>
 </header>
 
@@ -148,7 +148,7 @@ video{width:100%;height:auto;border-radius:8px;background:#000}
 <p>Every tool on this page works from one folder on your Desktop. You also need a Markdown editor, so that you can type your milestones into the <code>.md</code> files. I use Obsidian, which is free. Do both before you choose a tool.</p>
 
 <details><summary>Put the my-tool-demo folder on the Desktop (2 min)</summary>
-<video controls preload="none" playsinline width="1280" height="720"><source src="../setup_demos/00_desktop-folder/00_desktop-folder.mp4" type="video/mp4"><track kind="captions" src="../setup_demos/00_desktop-folder/captions.vtt" srclang="en" label="English" default></video>
+<video controls preload="none" playsinline width="1280" height="720"><source src="../w3/setup_demos/00_desktop-folder/00_desktop-folder.mp4" type="video/mp4"><track kind="captions" src="../w3/setup_demos/00_desktop-folder/captions.vtt" srclang="en" label="English" default></video>
 <ol class="steps">
 <li>In Canvas, open the Week 13 module and click <strong>my-tool-demo.zip</strong>. Canvas says the file cannot be displayed. That is normal: click Download.</li>
 <li>Open Finder, go to Downloads, and drag the zip onto the Desktop.</li>
@@ -159,7 +159,7 @@ video{width:100%;height:auto;border-radius:8px;background:#000}
 </details>
 
 <details><summary>Open the folder in Obsidian (3 min)</summary>
-<video controls preload="none" playsinline width="1280" height="720"><source src="../setup_demos/01_md-editor/01_md-editor.mp4" type="video/mp4"><track kind="captions" src="../setup_demos/01_md-editor/captions.vtt" srclang="en" label="English" default></video>
+<video controls preload="none" playsinline width="1280" height="720"><source src="../w3/setup_demos/01_md-editor/01_md-editor.mp4" type="video/mp4"><track kind="captions" src="../w3/setup_demos/01_md-editor/captions.vtt" srclang="en" label="English" default></video>
 <ol class="steps">
 <li>Go to <a href="https://obsidian.md">obsidian.md</a> and click Get Obsidian.</li>
 <li>Open the file you downloaded and drag Obsidian onto Applications. Then open Obsidian.
@@ -448,7 +448,7 @@ folder, save it as README.md next to the skill and docs folders.</pre><button cl
 
 <div class="footer">
 <p>I drafted this page with Claude and built the demo tool with Antigravity, then reviewed both. The screenshots are from my own run on a Mac. Deadlines live in Canvas, not here.</p>
-<p><a href="../">Back to Workshop 3</a></p>
+<p><a href="../">All workshops</a></p>
 </div>
 
 <script>
@@ -458,7 +458,7 @@ folder, save it as README.md next to the skill and docs folders.</pre><button cl
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
       document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
     if(focus)t.focus();
-    try{localStorage.setItem('w3build_tab',t.id)}catch(e){}
+    try{localStorage.setItem('w5_tab',t.id)}catch(e){}
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){show(t)});
@@ -466,7 +466,7 @@ folder, save it as README.md next to the skill and docs folders.</pre><button cl
       var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
       if(j===null)return;e.preventDefault();show(tabs[(j+tabs.length)%tabs.length],true);});
   });
-  try{var s=localStorage.getItem('w3build_tab');if(s&&document.getElementById(s))show(document.getElementById(s));}catch(e){}
+  try{var s=localStorage.getItem('w5_tab');if(s&&document.getElementById(s))show(document.getElementById(s));}catch(e){}
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var t=document.getElementById(b.getAttribute('data-copy')).textContent;
@@ -475,8 +475,8 @@ folder, save it as README.md next to the skill and docs folders.</pre><button cl
     });
   });
   document.querySelectorAll('input[data-save]').forEach(function(c){
-    try{c.checked=localStorage.getItem('w3build_'+c.id)==='1'}catch(e){}
-    c.addEventListener('change',function(){try{localStorage.setItem('w3build_'+c.id,c.checked?'1':'0')}catch(e){}});
+    try{c.checked=localStorage.getItem('w5_'+c.id)==='1'}catch(e){}
+    c.addEventListener('change',function(){try{localStorage.setItem('w5_'+c.id,c.checked?'1':'0')}catch(e){}});
   });
 })();
 </script>
