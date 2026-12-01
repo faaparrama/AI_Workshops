@@ -256,7 +256,7 @@ HTML = r'''<!DOCTYPE html>
 <!-- ============================================================ -->
 <h2 id="tool">3 · Choose your tool</h2>
 
-<p>All four tools are apps with an agent. Each one opens your folder, reads your files and writes <code>docs/index.html</code> itself, so you never upload or download a file. The steps differ only in where you click. Choose the one you can install, and keep the others as a backup.</p>
+<p>All four tools are apps with an agent, and all four can be used for free. Each one opens your folder, reads your files and writes <code>docs/index.html</code> itself, so you never upload or download a file. The steps differ only in where you click. Choose the one you can install, and keep the others as a backup.</p>
 <div class="keyline"><span class="tag">Edit your files in the app</span><p>These apps show your folder's files inside the app. You can open <code>SKILL.md</code> or <code>knowledge.md</code> there and edit it directly, just as you would in Obsidian. This saves a step when the agent tells you which line of SKILL.md to update. Save the file before you ask the agent to rebuild, so it reads your new version.</p></div>
 
 <div class="tabs" role="tablist" aria-label="Choose your tool">
@@ -369,17 +369,42 @@ __LOCALHOST__
 
 <section role="tabpanel" id="oc" aria-labelledby="t-oc" tabindex="0" hidden>
 <h3 class="no-js-label">OpenCode</h3>
-<p>OpenCode is a free app with an agent, like Antigravity. It opens your folder, reads your files and writes <code>docs/index.html</code> itself.</p>
+<p>OpenCode is a free, open-source app with an agent. Unlike the other three, it needs one setting before you start: you choose who provides the AI model. I recorded these screenshots on a Mac.</p>
 <ol class="steps">
-<li>Download the OpenCode desktop app from <a href="https://opencode.ai">opencode.ai</a> and install it.</li>
-<li>Open a project and choose the <code>my-tool-demo</code> folder on your Desktop.</li>
-<li>Choose one of the free models in the model list. Never paste a key or a password into the chat.</li>
-<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a>. Answer every question, and say why.</li>
-<li>Paste <a href="#r3">Prompt 3</a>. If the agent asks to run a command, read what it says it will do, and approve only what you understand.</li>
-<li>Open the <code>docs</code> folder and double-click <code>index.html</code> to check that your tool opens.</li>
+<li>Go to <a href="https://opencode.ai">opencode.ai</a> and download the Desktop app. Install it and open it.
+<div class="win"><b>Windows:</b> click the arrow next to the download button and choose Windows.</div>
+__O1__</li>
+<li>Choose a model. You have two options.
+<ul>
+<li><strong>OpenCode's own free models.</strong> Pick any model marked free in the model list under the chat box. You do not need to set anything up.</li>
+<li><strong>OpenRouter, which I used.</strong> Create a free account at <a href="https://openrouter.ai">openrouter.ai</a>, open Keys, and create a key. Then follow the next three steps.</li>
+</ul></li>
+<li>In OpenCode, click <strong>Settings</strong>, then <strong>Providers</strong>. Next to OpenRouter, click <strong>Connect</strong>.
+__O2__
+__O3__</li>
+<li>Paste your OpenRouter key and click <strong>Continue</strong>. Paste your key only into this box. Never paste it into the chat, a file in your folder, or anything you submit.
+__O4__</li>
+<li>Choose <strong>Nemotron 3.5 Super VL (free)</strong> and click Continue. It is a very good model for this project, and it costs nothing. If you run out of free requests and need credits, email me.
+__O5__</li>
+<li>Click <strong>Back to app</strong>. Next to Projects, click the folder icon with a plus sign: Add project.
+__O6__</li>
+<li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
+<div class="win"><b>Windows:</b> the button says Select Folder.</div>
+__O7__</li>
+<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Under the chat box, check the model: I chose Nemotron 3.5 Super VL Free, set to <strong>High</strong>. Then paste <a href="#r2">Prompt 2</a> and send it.
+__O8__</li>
+<li>Read the plan, then the questions at the end.
+__O9__</li>
+<li>Answer every question, and say why. A reason shows that you made the decision.
+__O10__</li>
+<li>Paste <a href="#r3">Prompt 3</a>. The agent writes <code>docs/index.html</code>, says what it built, and can open the page in its own browser on the right. If it asks to run a command, read what it says it will do, and approve only what you understand.
+__O11__</li>
+<li>Open the <code>docs</code> folder in Finder and double-click <code>index.html</code>. Your tool opens in the browser.
+<div class="win"><b>Windows:</b> open the folder in File Explorer. Windows may show the file as <code>index</code> with a browser icon.</div>
+__S13__</li>
 </ol>
 __LOCALHOST__
-<p><strong>Save the chat.</strong> Copy each of your prompts and each reply into your chat history file, in order.</p>
+<p><strong>Save the chat.</strong> Your session stays under your project. Copy each of your prompts and each reply into your chat history file, in order. The copy icon under a reply copies all of it.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -524,6 +549,26 @@ __P6__
 </html>
 '''
 
+OSHOTS = {
+    1: ("The opencode.ai home page with four options: Desktop, Terminal, Mobile and SDK, and a Download for macOS button under Desktop.",
+        "Download the Desktop app."),
+    2: ("OpenCode's start screen with Projects, Add project, Settings and Help on the left.", "Settings is on the left."),
+    3: ("OpenCode Settings open to Providers, listing Anthropic, GitHub Copilot, OpenAI, Google, OpenRouter and Vercel, each with a Connect button.",
+        "Providers. Connect OpenRouter."),
+    4: ("A Connect OpenRouter window with a box for the OpenRouter API key and a Continue button. The key is hidden.",
+        "Your key goes here and nowhere else. I hid mine."),
+    5: ("A Connected to OpenRouter window listing models, with Nemotron 3.5 Super VL (free) checked.", "Choose the free Nemotron model."),
+    6: ("OpenCode's start screen with the pointer on the folder icon next to Projects, labeled Add project.", "Add project."),
+    7: ("A Mac file window open to the Desktop, with the my-tool-demo folder selected.", "Choose the folder, not the zip."),
+    8: ("Prompt 2 sent in OpenCode, with Nemotron 3.5 Super VL Free and High selected under the chat box.",
+        "Prompt 2, with the model set to High."),
+    9: ("The end of the agent's plan, the About this tool section, and three questions before it builds.", "The plan and the agent's questions."),
+    10: ("The agent's three questions and my answers about the access and challenge options, the ending, and the author line.",
+         "My answers. Each one gives a decision and a reason."),
+    11: ("The agent's summary of the build on the left, and the finished tool open in OpenCode's browser on the right, showing Scene 2 of 8.",
+         "Built, and open in OpenCode's own browser."),
+}
+
 CSHOTS = {
     1: ("The Claude app's chat box, with a Project or folder menu below it.", "Project or folder, under the chat box."),
     2: ("A Mac file window titled Add folders to this session, open to the Desktop, with my-tool-demo selected.",
@@ -598,6 +643,8 @@ SHOTS = {
 page = HTML.replace("__CSS__", CSS).replace("__EXTRA__", EXTRA_CSS)
 for n, (alt, cap) in SHOTS.items():
     page = page.replace(f"__S{n}__", shot(f"ag{n:02d}", alt, cap))
+for n, (alt, cap) in OSHOTS.items():
+    page = page.replace(f"__O{n}__", shot(f"oc{n:02d}", alt, cap))
 for n, (alt, cap) in CSHOTS.items():
     page = page.replace(f"__C{n}__", shot(f"cl{n:02d}", alt, cap))
 for n, (alt, cap) in GSHOTS.items():
