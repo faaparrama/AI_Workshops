@@ -282,7 +282,7 @@ __S3__</li>
 __S4__</li>
 <li>Check that your folder is listed, and click <strong>Next</strong>.
 __S5__</li>
-<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> into the chat box and click the arrow. You do not upload anything, because the agent can read your folder.
+<li>Fill in your two files first (<a href="#r1">Step 1</a>). Then paste <a href="#r2">Prompt 2</a> into the chat box and click the arrow. You do not upload anything, because the agent can read your folder.
 __S6__</li>
 <li>The agent reads your files. Each line, such as "Analyzed skill/SKILL.md", names a file it opened.
 __S7__</li>
@@ -319,7 +319,7 @@ __G3__</li>
 __G4__</li>
 <li>ChatGPT asks whether you trust the folder, because its agent can read and change the files in it. Your folder holds only your own files, so click <strong>Trust folder</strong>.
 __G5__</li>
-<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> into the chat box and send it. You do not upload anything, because the agent can read your folder.
+<li>Fill in your two files first (<a href="#r1">Step 1</a>). Then paste <a href="#r2">Prompt 2</a> into the chat box and send it. You do not upload anything, because the agent can read your folder.
 __G6__</li>
 <li>Read the plan, then the questions at the end. Here the agent asked for my M4 access and challenge rules, because my demo file did not have them. Your SKILL.md should.
 __G7__</li>
@@ -349,7 +349,7 @@ __C1__</li>
 <li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
 <div class="win"><b>Windows:</b> the button says Select Folder.</div>
 __C2__</li>
-<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Then paste <a href="#r2">Prompt 2</a> and send it. Your folder appears above your message, and Claude lists the files it read.
+<li>Fill in your two files first (<a href="#r1">Step 1</a>). Then paste <a href="#r2">Prompt 2</a> and send it. Your folder appears above your message, and Claude lists the files it read.
 __C3__</li>
 <li>Read the plan and the questions. Claude also says what it will assume if you do not answer. Answer every question, and say why.
 __C4__</li>
@@ -391,7 +391,7 @@ __O6__</li>
 <li>Click Desktop, click <code>my-tool-demo</code>, and click Open.
 <div class="win"><b>Windows:</b> the button says Select Folder.</div>
 __O7__</li>
-<li>Do <a href="#r1">Prompt 1</a> in any chat first, and save your two files. Under the chat box, check the model: I chose Nemotron 3.5 Super VL Free, set to <strong>High</strong>. Then paste <a href="#r2">Prompt 2</a> and send it.
+<li>Fill in your two files first (<a href="#r1">Step 1</a>). Under the chat box, check the model: I chose Nemotron 3.5 Super VL Free, set to <strong>High</strong>. Then paste <a href="#r2">Prompt 2</a> and send it.
 __O8__</li>
 <li>Read the plan, then the questions at the end.
 __O9__</li>
@@ -427,10 +427,22 @@ __LOCALHOST__
 
 <p>Work in order. Paste one prompt, read what comes back, decide, and then move on. Save every chat as you go.</p>
 
-<h3 id="r1">Prompt 1 · Turn your milestones into the two files</h3>
-<p>Use any chat. Paste the prompt, then paste your M1, M2, M3 and M4 below it, and then the feedback you received.</p>
+<h3 id="r1">Step 1 · Turn your milestones into the two files</h3>
+<p>If <code>SKILL.md</code> and <code>knowledge.md</code> already hold your milestones, go to Prompt 2. If they do not, choose one of two ways. Both end with the same two files.</p>
+
+<p><strong>Way A: copy them by hand.</strong> Open each file in Obsidian, or in your app's file list, and paste each part of your milestones under its heading. Replace the sample text as you go, and apply the changes from my feedback.</p>
+<div class="scroll"><table>
+<tr><th>File and heading</th><th>What you paste</th><th>From</th></tr>
+<tr><td><code>SKILL.md</code> · LEARNER</td><td>who the learner is, what they can do and cannot do yet, the belief they arrive with</td><td>M1</td></tr>
+<tr><td><code>SKILL.md</code> · TASK</td><td>one turn in order, the word limit, when it is done</td><td>M2</td></tr>
+<tr><td><code>SKILL.md</code> · HOW YOU TALK and Guardrails</td><td>your "If the learner..., say..." lines and your guardrails</td><td>M3</td></tr>
+<tr><td><code>SKILL.md</code> · add a heading: ACCESS, CHALLENGE AND ETHICS</td><td>your access rule, challenge rule and ethics rules</td><td>M4</td></tr>
+<tr><td><code>knowledge.md</code></td><td>the standard with its source, the ideas in order, sources, off limits</td><td>M2</td></tr>
+</table></div>
+
+<p><strong>Way B: ask the AI to sort them.</strong> Use any chat. Paste the prompt, then paste your M1, M2, M3 and M4 below it, and then the feedback you received.</p>
 __P1__
-<p>Answer the questions yourself. Copy the two files into <code>skill/SKILL.md</code> and <code>skill/knowledge.md</code> in Obsidian.</p>
+<p>Answer the questions yourself. Copy the two files into <code>skill/SKILL.md</code> and <code>skill/knowledge.md</code>, and read them once. The AI may have trimmed something you need.</p>
 
 <h3 id="r2">Prompt 2 · Plan the tool and answer its questions</h3>
 <p>Start a new conversation in your app, with your folder open.</p>
@@ -504,7 +516,7 @@ __P6__
 </ol>
 
 <div class="footer">
-<p>I drafted this page with Claude and built the demo tool with Antigravity, then reviewed both. The screenshots are from my own run on a Mac. Deadlines live in Canvas, not here.</p>
+<p>I drafted this page with Claude and reviewed it. I built the demo tool four times, once in each app, from the same folder and the same prompts, and the screenshots come from those runs on my Mac. Deadlines live in Canvas, not here.</p>
 <p><a href="../">All workshops</a></p>
 </div>
 
