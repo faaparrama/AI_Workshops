@@ -587,6 +587,8 @@ __P7__</li>
 <li><strong>Show the chat working in your video.</strong> I will also run it on my computer with my own key, following the "How to run the chat" section of your <code>README.md</code>.</li>
 </ol>
 
+<div class="keyline"><span class="tag">Expect several revisions</span><p>Connecting to OpenRouter is the first step. The chat may still take several rounds of revision before it behaves the way you expect. The model follows the rules and guardrails in your <code>SKILL.md</code>, so when the chat gives away an answer or drifts off task, edit the rule that should have stopped it, restart the server, and test again. Each revision is evidence of your design work, so keep it in your chat history.</p></div>
+
 <!-- ============================================================ -->
 <h2 id="submit">7 · Zip and submit</h2>
 
